@@ -222,6 +222,7 @@
   let painting = false;
   let underEl = null;
   let stroke = null;
+  let lastStroke = null;
   let lastKey = null;
   let pending = null;
 
@@ -291,8 +292,10 @@
     if (!painting) return;
     painting = false;
     lastKey = null;
-    undoBtn.disabled = !(stroke && stroke.length);
+    lastStroke = stroke;
+    undoBtn.disabled = !(lastStroke && lastStroke.length);
     stroke = null;
+    if (underEl) { underEl.classList.remove('under'); underEl = null; }
     renderCount();
   }
 
@@ -302,12 +305,12 @@
   window.addEventListener('pointercancel', onUp);
 
   undoBtn.addEventListener('click', () => {
-    if (!stroke) return;
-    stroke.forEach(({ el, k, prev }) => {
+    if (!lastStroke || !lastStroke.length) return;
+    lastStroke.forEach(({ el, k, prev }) => {
       if (prev === null) { delete el.dataset.c; delete yearData(state.year)[k]; }
       else { el.dataset.c = String(prev); yearData(state.year)[k] = prev; }
     });
-    stroke = null;
+    lastStroke = null;
     undoBtn.disabled = true;
     renderCount();
     save(true);
