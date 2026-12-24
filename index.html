@@ -23,6 +23,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sameerizz.github.io/365px/">
 <link rel="stylesheet" href="./app.css">
+<style>
+.devrow{display:flex;align-items:center;gap:10px;margin:7px 0 0;font-size:10px;line-height:1.2;color:var(--dimmer);flex:0 0 auto}
+.devnote{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.devnote.warn{color:#e2625a}
+.devacts{margin-left:auto;display:flex;gap:12px;flex:0 0 auto}
+.devbtn{font-family:inherit;font-size:10px;line-height:1.2;background:none;border:0;padding:2px 0;color:var(--dim);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.devbtn:active{color:var(--text)}
+</style>
 </head>
 <body>
 
@@ -47,6 +55,14 @@
     </button>
     <span class="yearrest">in pixels</span>
     <span class="count" id="count" aria-live="polite">0<i>/365</i></span>
+  </div>
+  <div class="devrow">
+    <span class="devnote" id="devnote">saved on this device only</span>
+    <span class="devacts">
+      <button class="devbtn" id="exportbtn" type="button">save file</button>
+      <button class="devbtn" id="importbtn" type="button">load file</button>
+      <input id="importfile" type="file" accept="application/json,.json" hidden>
+    </span>
   </div>
 
   <div class="stage" id="stage">
