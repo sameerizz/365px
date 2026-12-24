@@ -28,6 +28,7 @@
   /* ---------------- state ---------------- */
 
   const defaults = () => ({ v: 1, year: TODAY.y, color: 0, nudge: false, data: {}, seeded: {}, nudged: '' });
+  let storageOK = true;
   let state = load();
 
   function load() {
@@ -37,6 +38,7 @@
       const parsed = JSON.parse(raw);
       return Object.assign(defaults(), parsed, { data: parsed.data || {}, seeded: parsed.seeded || {} });
     } catch (e) {
+      storageOK = false;
       return defaults();
     }
   }
@@ -45,7 +47,12 @@
   function save(immediate) {
     clearTimeout(saveTimer);
     const write = () => {
-      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      try {
+        localStorage.setItem(KEY, JSON.stringify(state));
+        if (!storageOK) { storageOK = true; storageState(); }
+      } catch (e) {
+        if (storageOK) { storageOK = false; storageState(); }
+      }
     };
     if (immediate) write(); else saveTimer = setTimeout(write, 260);
   }
@@ -559,6 +566,55 @@
     if (!sheet.hidden) nudgeNote();
   });
 
+  function storageState() {
+    const n = $('devnote');
+    if (!n) return;
+    if (storageOK) { n.textContent = 'saved on this device only'; n.classList.remove('warn'); }
+    else { n.textContent = 'not saving on this device. save a file'; n.classList.add('warn'); }
+  }
+  /* ---------------- file ---------------- */
+
+  function exportFile() {
+    try {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '365px-' + state.year + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      renderCount('file saved');
+    } catch (e) { renderCount('no file'); }
+  }
+
+  function importFile(f) {
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const p = JSON.parse(String(r.result));
+        if (!p || typeof p !== 'object' || !p.data || typeof p.data !== 'object') throw new Error('bad');
+        state = Object.assign(defaults(), p, { data: p.data || {}, seeded: p.seeded || {} });
+        if (YEARS.indexOf(state.year) < 0) state.year = TODAY.y;
+        if (typeof state.color !== 'number') state.color = 0;
+        save(true);
+        draw(false);
+        const chip = paletteEl.querySelector('[data-c="' + state.color + '"]');
+        if (chip) chip.click();
+        renderCount('year loaded');
+      } catch (e) { renderCount('no file'); }
+    };
+    r.onerror = () => renderCount('no file');
+    r.readAsText(f);
+  }
+
+  $('exportbtn').addEventListener('click', exportFile);
+  $('importbtn').addEventListener('click', () => $('importfile').click());
+  $('importfile').addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (f) importFile(f);
+    e.target.value = '';
+  });
+
   /* ---------------- draw ---------------- */
 
   function draw(withEntrance) {
@@ -577,6 +633,7 @@
   markPalette();
   const didSeed = seed();
   draw(true);
+  storageState();
   if (didSeed) renderCount();
 
   let raf = null;
