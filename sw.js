@@ -1,4 +1,4 @@
-const CACHE = 'pixyr-v1';
+const CACHE = '365px-v1';
 const ASSETS = [
   './',
   './index.html',
