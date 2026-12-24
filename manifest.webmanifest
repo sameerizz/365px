@@ -1,8 +1,8 @@
 {
-  "name": "pixyr \u2014 a year in pixels",
-  "short_name": "pixyr",
+  "name": "365px \u2014 a year in pixels",
+  "short_name": "365px",
   "description": "365 squares. one for every day of the year. colour them in.",
-  "id": "/pixyr/",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
