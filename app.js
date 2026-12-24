@@ -5,7 +5,7 @@
   const MAXD = 31;
   const PALETTE = 5;
   const ERASE = -1;
-  const KEY = 'pixyr.v1';
+  const KEY = '365px.v1';
 
   const now = new Date();
   const TODAY = { y: now.getFullYear(), m: now.getMonth(), d: now.getDate() };
@@ -396,8 +396,8 @@
     x.textAlign = 'left';
     x.fillStyle = '#f4f2ee';
     x.font = '600 32px Melange, sans-serif';
-    x.fillText('pixyr', pad, H - 82);
-    const wm = x.measureText('pixyr').width;
+    x.fillText('365px', pad, H - 82);
+    const wm = x.measureText('365px').width;
     x.font = '350 26px Melange, sans-serif';
     x.fillStyle = '#6a6a72';
     x.fillText('a year in pixels', pad + wm + 18, H - 82);
@@ -429,7 +429,7 @@
       if (blobUrl) URL.revokeObjectURL(blobUrl);
       blobUrl = URL.createObjectURL(b);
       shot.src = blobUrl;
-      file = new File([b], 'pixyr-' + state.year + '.png', { type: 'image/png' });
+      file = new File([b], '365px-' + state.year + '.png', { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         $('systemshare').hidden = false;
       }
@@ -451,7 +451,7 @@
     if (!blobUrl) return;
     const a = document.createElement('a');
     a.href = blobUrl;
-    a.download = 'pixyr-' + state.year + '.png';
+    a.download = '365px-' + state.year + '.png';
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -545,11 +545,11 @@
     save(true);
     if (navigator.serviceWorker && navigator.serviceWorker.ready) {
       navigator.serviceWorker.ready.then((reg) => {
-        reg.showNotification('pixyr', {
+        reg.showNotification('365px', {
           body: "today's square is still empty",
           icon: './icon-192.png',
           badge: './icon-192.png',
-          tag: 'pixyr-daily'
+          tag: '365px-daily'
         });
       }).catch(() => {});
     }
