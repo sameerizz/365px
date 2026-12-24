@@ -158,7 +158,6 @@
 
   let countFlash = null;
   function renderCount(flashText) {
-    const filled = countFilled();
     const left = daysLeft();
     if (flashText) {
       countEl.textContent = flashText;
@@ -170,11 +169,7 @@
       }, 1100);
       return;
     }
-    countEl.textContent = '';
-    countEl.appendChild(document.createTextNode(String(filled)));
-    const sep = document.createElement('i');
-    sep.textContent = ' \u00b7 ' + left + ' left';
-    countEl.appendChild(sep);
+    countEl.textContent = left + ' left';
   }
 
   /* ---------------- palette ---------------- */
