@@ -102,7 +102,7 @@ body{
   align-content:center;
   column-gap:8px;
   row-gap:9px;
-  padding:10px 0 6px;
+  padding:18px 0 6px;
 }
 .monthsrow{
   grid-column:2;grid-row:1;
